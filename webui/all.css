@@ -1,0 +1,16 @@
+/* zgui-core-foss/all.css — the FOSS core stylesheet: foundation tokens + typeface
+   loader, then the load-critical component styles. A consumer loads just this file
+   (e.g. <link rel="stylesheet" href="lib/zgui-core/webui/all.css">) and gets the
+   theme plus every core component's styling. arb's build.rs resolves each
+   @import("./x.css") and inlines it in order, so keep the imports relative. */
+
+@import url("./cyberpunk.css");
+@import url("./fonts.css");
+@import url("./base.css");
+@import url("./colorscheme.css");
+@import url("./crt.css");
+@import url("./icons.css");
+@import url("./splash.css");
+@import url("./table.css");
+@import url("./util.css");
+@import url("./viz.css");

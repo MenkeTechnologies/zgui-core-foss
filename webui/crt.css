@@ -1,0 +1,19 @@
+/* zgui-core/crt.css — CRT scanline overlay + neon-glow pulse. Ported from Audio-Haxor's
+   .crt-scanline / .crt-scanline-v + hscan/vscan keyframes. Pairs with crt.js. */
+.zg-crt-h {
+    position: fixed; left: 0; right: 0; height: 2px; pointer-events: none; z-index: 9997;
+    background: linear-gradient(90deg, transparent 0%, rgba(5,217,232,0.03) 20%, rgba(5,217,232,0.08) 50%, rgba(5,217,232,0.03) 80%, transparent 100%);
+    box-shadow: 0 0 15px 5px rgba(5, 217, 232, 0.04);
+    animation: zg-hscan 12s linear infinite;
+}
+.zg-crt-v {
+    position: fixed; top: 0; bottom: 0; width: 2px; pointer-events: none; z-index: 9997;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,42,109,0.03) 20%, rgba(255,42,109,0.06) 50%, rgba(255,42,109,0.03) 80%, transparent 100%);
+    box-shadow: 0 0 15px 5px rgba(255, 42, 109, 0.03);
+    animation: zg-vscan 18s linear infinite;
+}
+@keyframes zg-hscan { 0% { top: -2px; opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes zg-vscan { 0% { left: -2px; opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+/* neon-glow: a subtle pulsing accent on the document when ZGui.neonGlow is on */
+.zg-neon-glow { --zg-neon: var(--cyan-glow, rgba(5, 217, 232, 0.5)); }
+.zg-neon-glow .zg-shell-bar, .zg-neon-glow .zg-prefs-head, .zg-neon-glow .zg-launch-search { box-shadow: 0 1px 18px -6px var(--zg-neon); }
